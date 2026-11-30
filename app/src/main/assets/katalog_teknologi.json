@@ -1,0 +1,20 @@
+{
+  "Teknologi": {
+    "Kecerdasan Buatan": ["Machine Learning", "Deep Learning", "Neural Network", "Natural Language Processing", "Computer Vision", "Robotika AI", "Expert System", "Fuzzy Logic"],
+    "Internet": ["IoT", "Cloud Computing", "Big Data", "Blockchain", "Cybersecurity", "Network Protocol", "Web Development", "API REST"],
+    "Hardware": ["Processor", "RAM", "Storage", "Motherboard", "GPU", "Sensor", "Embedded System", "Microcontroller"],
+    "Software": ["Operating System", "Database", "Compiler", "IDE", "Version Control", "Testing", "Debugging", "Deployment"]
+  },
+  "Pemrograman": {
+    "Kotlin": ["Variable", "Function", "Class Object", "Inheritance", "Interface", "Coroutine", "Lambda", "Collection", "Exception Handling"],
+    "Python": ["Data Type", "Loop", "Function", "Module", "OOP", "File Handling", "Library NumPy", "Library Pandas", "Flask Django"],
+    "JavaScript": ["DOM Manipulation", "Event Listener", "Async Await", "Promise", "Fetch API", "React", "Vue", "Node.js"],
+    "Java": ["JVM", "Garbage Collection", "Multithreading", "Stream API", "Spring Boot", "Hibernate", "Android SDK"],
+    "Database": ["SQL MySQL", "PostgreSQL", "MongoDB", "Firebase", "Redis", "Query Optimization", "Indexing", "Transaction"]
+  },
+  "Jaringan Komputer": {
+    "Dasar Jaringan": ["OSI Layer", "TCP IP", "IP Address", "Subnetting", "Routing", "Switching", "DNS", "DHCP"],
+    "Keamanan Jaringan": ["Firewall", "VPN", "Encryption", "Authentication", "Penetration Testing", "Malware Analysis"],
+    "Wireless": ["WiFi", "Bluetooth", "NFC", "5G", "Satelit", "Antena", "Signal Processing"]
+  }
+}
