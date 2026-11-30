@@ -35,26 +35,24 @@ import java.io.InputStreamReader
 import java.util.concurrent.TimeUnit
 
 class MainActivity : AppCompatActivity() {
+
     private var binding: ActivityMainBinding? = null
     private val client = OkHttpClient.Builder()
         .connectTimeout(180, TimeUnit.SECONDS)
         .readTimeout(180, TimeUnit.SECONDS)
         .build()
-
     private var katalog: JSONObject = JSONObject()
     private var currentSubKategoriList: List<String> = emptyList()
     private var currentDetailList: List<String> = emptyList()
-
     private val PREFS_NAME = "AppPrefs"
     private val KEY_API = "api_key_tersimpan"
     private val MASTER_FILE = "dataset_ai.json"
     private val MASTER_JSONL = "dataset_ai.jsonl"
-
     private var hasilTerakhir: String = ""
-
+    
     private val daftarGaya = listOf("Singkat (1 kalimat)", "Sedang (2-3 kalimat)", "Panjang (paragraf)", "Gaya Santai", "Gaya Formal")
     private val daftarBahasa = listOf("Bahasa Indonesia", "Bahasa Inggris", "Bahasa Arab")
-
+    
     private val daftarInti = listOf(
         "Matematika", "Fisika", "Kimia", "Biologi", "Astronomi", "Geografi",
         "Sejarah Indonesia", "Sejarah Dunia", "Pancasila", "Ekonomi", "Akuntansi",
@@ -80,7 +78,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        
         try {
             binding = ActivityMainBinding.inflate(layoutInflater)
             setContentView(binding!!.root)
@@ -88,29 +86,27 @@ class MainActivity : AppCompatActivity() {
             tampilkanErrorDiLayar("Gagal memuat tampilan (Layout XML error):\n\n${e.message}\n\nPastikan file activity_main.xml sudah benar.")
             return
         }
-
+        
         muatApiKeyTersimpan()
         perbaruiStatistik()
-
+        
         // Isi spinner gaya & bahasa
         binding?.spinnerGaya?.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, daftarGaya)
         binding?.spinnerBahasa?.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, daftarBahasa)
-
+        
         try {
             muatKatalog()
         } catch (e: Exception) {
             tampilkanErrorDiLayar("Gagal memuat katalog JSON:\n\n${e.message}\n\nPastikan file katalog_topik.json ada di folder app/src/main/assets/")
             return
         }
-
+        
         binding?.btnGenerate?.setOnClickListener { prosesGenerate() }
-
         binding?.btnHapusKey?.setOnClickListener {
             hapusApiKey()
             binding?.edtApiKey?.setText("")
             Toast.makeText(this, "API Key dihapus.", Toast.LENGTH_SHORT).show()
         }
-
         binding?.btnSalin?.setOnClickListener {
             if (hasilTerakhir.isEmpty()) {
                 Toast.makeText(this, "Belum ada hasil untuk disalin.", Toast.LENGTH_SHORT).show()
@@ -142,7 +138,6 @@ class MainActivity : AppCompatActivity() {
         } catch (e: Exception) { e.printStackTrace() }
     }
 
-    // Fitur #3: hitung total data di file induk
     private fun perbaruiStatistik() {
         lifecycleScope.launch(Dispatchers.IO) {
             val total = hitungTotalData()
@@ -154,11 +149,11 @@ class MainActivity : AppCompatActivity() {
 
     private fun hitungTotalData(): Int {
         return try {
-            val uri = cariUriFile(MASTER_FILE) ?: return 0
-            contentResolver.openInputStream(uri)?.use { input ->
-                val teks = BufferedReader(InputStreamReader(input)).readText()
+            val file = File(getExternalFilesDir(null), MASTER_FILE)
+            if (file.exists()) {
+                val teks = file.readText()
                 if (teks.isBlank()) 0 else JSONArray(teks).length()
-            } ?: 0
+            } else 0
         } catch (e: Exception) { 0 }
     }
 
@@ -182,14 +177,13 @@ class MainActivity : AppCompatActivity() {
             Toast.makeText(this, "Isi API Key dulu!", Toast.LENGTH_SHORT).show()
             return
         }
+
         simpanApiKey(apiKey)
 
-        // Kumpulkan daftar topik yang akan digenerate
         val daftarTopik = mutableListOf<String>()
         if (manual.isNotEmpty()) {
             daftarTopik.add(manual)
         } else if (modeBatch) {
-            // Fitur #6: batch semua detail di sub-kategori terpilih
             for (d in currentDetailList) {
                 val kat = binding?.spinnerKategori?.selectedItem?.toString() ?: ""
                 val sub = binding?.spinnerSub?.selectedItem?.toString() ?: ""
@@ -213,17 +207,19 @@ class MainActivity : AppCompatActivity() {
 
         binding?.btnGenerate?.isEnabled = false
         binding?.btnHapusKey?.isEnabled = false
-
+        
         lifecycleScope.launch {
             var totalBerhasil = 0
             for ((idx, topik) in daftarTopik.withIndex()) {
                 binding?.tvStatus?.text = "[$idx+1/${daftarTopik.size}] Menghubungi Gemini...\nTopik: $topik"
+                
                 val result = generateJson(apiKey, topik, jumlah, gaya, bahasa)
                 if (result != null) {
                     val bersih = bersihkanDanCegahDuplikat(result)
                     if (bersih.isNotEmpty()) {
                         hasilTerakhir = bersih
                         tampilkanPreview(bersih)
+                        
                         if (modeAppend) {
                             gabungKeFileInduk(bersih)
                             gabungKeJsonl(bersih)
@@ -232,12 +228,23 @@ class MainActivity : AppCompatActivity() {
                             simpanFileBaru("data_${safeName}_${System.currentTimeMillis()}.json", bersih)
                         }
                         totalBerhasil++
+                        
+                        // Tampilkan lokasi file setelah berhasil simpan
+                        withContext(Dispatchers.Main) {
+                            Toast.makeText(
+                                this@MainActivity, 
+                                "✅ File disimpan di:\nDownload/PLA_Data/$MASTER_FILE", 
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
                     }
                 } else {
                     binding?.tvStatus?.text = "Gagal di: $topik\nCek API Key/Internet."
                 }
-                if (idx < daftarTopik.size - 1) delay(3000) // jeda anti rate-limit
+                
+                if (idx < daftarTopik.size - 1) delay(3000)
             }
+            
             perbaruiStatistik()
             binding?.tvStatus?.text = "Selesai! $totalBerhasil/${daftarTopik.size} topik berhasil digenerate."
             binding?.btnGenerate?.isEnabled = true
@@ -245,7 +252,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // Fitur #5: preview beberapa baris pertama
     private fun tampilkanPreview(jsonTeks: String) {
         try {
             val arr = JSONArray(jsonTeks)
@@ -259,7 +265,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // Fitur #4: cegah duplikat pertanyaan
     private fun bersihkanDanCegahDuplikat(jsonBaru: String): String {
         return try {
             val arrBaru = JSONArray(jsonBaru)
@@ -280,9 +285,9 @@ class MainActivity : AppCompatActivity() {
     private fun bacaPertanyaanYangAda(): MutableSet<String> {
         val set = mutableSetOf<String>()
         try {
-            val uri = cariUriFile(MASTER_FILE) ?: return set
-            contentResolver.openInputStream(uri)?.use { input ->
-                val teks = BufferedReader(InputStreamReader(input)).readText()
+            val file = File(getExternalFilesDir(null), MASTER_FILE)
+            if (file.exists()) {
+                val teks = file.readText()
                 if (teks.isNotBlank()) {
                     val arr = JSONArray(teks)
                     for (i in 0 until arr.length()) {
@@ -295,102 +300,95 @@ class MainActivity : AppCompatActivity() {
         return set
     }
 
-    // Fitur #1: gabung ke file induk JSON
     private fun gabungKeFileInduk(jsonBaru: String) {
         try {
             val arrBaru = JSONArray(jsonBaru)
             val gabungan = JSONArray()
-            val uriLama = cariUriFile(MASTER_FILE)
-            if (uriLama != null) {
-                contentResolver.openInputStream(uriLama)?.use { input ->
-                    val teks = BufferedReader(InputStreamReader(input)).readText()
-                    if (teks.isNotBlank()) {
-                        val lama = JSONArray(teks)
-                        for (i in 0 until lama.length()) gabungan.put(lama.get(i))
-                    }
+            
+            val fileLama = File(getExternalFilesDir(null), MASTER_FILE)
+            if (fileLama.exists()) {
+                val teks = fileLama.readText()
+                if (teks.isNotBlank()) {
+                    val lama = JSONArray(teks)
+                    for (i in 0 until lama.length()) gabungan.put(lama.get(i))
                 }
             }
+            
             for (i in 0 until arrBaru.length()) gabungan.put(arrBaru.get(i))
-            tulisKeDownloads(MASTER_FILE, gabungan.toString(), "application/json", uriLama)
-        } catch (e: Exception) { e.printStackTrace() }
+            
+            // Simpan ke folder Download agar mudah ditemukan
+            val folderDownload = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+            val folderPLA = File(folderDownload, "PLA_Data")
+            if (!folderPLA.exists()) folderPLA.mkdirs()
+            
+            val fileTujuan = File(folderPLA, MASTER_FILE)
+            fileTujuan.writeText(gabungan.toString())
+            
+        } catch (e: Exception) { 
+            e.printStackTrace()
+            // Fallback ke internal storage jika gagal
+            val fileInternal = File(getExternalFilesDir(null), MASTER_FILE)
+            fileInternal.writeText(jsonBaru)
+        }
     }
 
-    // Fitur #2: export JSONL (satu baris satu data) untuk fine-tuning
     private fun gabungKeJsonl(jsonBaru: String) {
         try {
             val arrBaru = JSONArray(jsonBaru)
-            val uriLama = cariUriFile(MASTER_JSONL)
+            val fileLama = File(getExternalFilesDir(null), MASTER_JSONL)
             val sb = StringBuilder()
-            if (uriLama != null) {
-                contentResolver.openInputStream(uriLama)?.use { input ->
-                    sb.append(BufferedReader(InputStreamReader(input)).readText())
-                    if (sb.isNotEmpty() && !sb.endsWith("\n")) sb.append("\n")
-                }
+            
+            if (fileLama.exists()) {
+                sb.append(fileLama.readText())
+                if (sb.isNotEmpty() && !sb.endsWith("\n")) sb.append("\n")
             }
+            
             for (i in 0 until arrBaru.length()) sb.append(arrBaru.getJSONObject(i).toString()).append("\n")
-            tulisKeDownloads(MASTER_JSONL, sb.toString(), "application/jsonl", uriLama)
-        } catch (e: Exception) { e.printStackTrace() }
-    }
-
-    private fun cariUriFile(namaFile: String): android.net.Uri? {
-        return try {
-            val projection = arrayOf(MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DISPLAY_NAME)
-            val cursor = contentResolver.query(MediaStore.Downloads.EXTERNAL_CONTENT_URI, projection, null, null, null)
-            var hasil: android.net.Uri? = null
-            cursor?.use {
-                val idxId = it.getColumnIndex(MediaStore.MediaColumns._ID)
-                val idxName = it.getColumnIndex(MediaStore.MediaColumns.DISPLAY_NAME)
-                while (it.moveToNext()) {
-                    if (it.getString(idxName) == namaFile) {
-                        hasil = android.content.ContentUris.withAppendedId(MediaStore.Downloads.EXTERNAL_CONTENT_URI, it.getLong(idxId))
-                        break
-                    }
-                }
-            }
-            hasil
-        } catch (e: Exception) { null }
-    }
-
-    private fun tulisKeDownloads(namaFile: String, isi: String, mime: String, uriUpdate: android.net.Uri?) {
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                if (uriUpdate != null) {
-                    contentResolver.openOutputStream(uriUpdate, "wt")?.use { out -> out.write(isi.toByteArray()) }
-                } else {
-                    val values = ContentValues().apply {
-                        put(MediaStore.MediaColumns.DISPLAY_NAME, namaFile)
-                        put(MediaStore.MediaColumns.MIME_TYPE, mime)
-                        put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
-                    }
-                    val uri = contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
-                    uri?.let { contentResolver.openOutputStream(it)?.use { out -> out.write(isi.toByteArray()) } }
-                }
-            } else {
-                val file = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), namaFile)
-                file.writeText(isi)
-            }
-        } catch (e: Exception) { e.printStackTrace() }
+            
+            val folderDownload = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+            val folderPLA = File(folderDownload, "PLA_Data")
+            if (!folderPLA.exists()) folderPLA.mkdirs()
+            
+            val fileTujuan = File(folderPLA, MASTER_JSONL)
+            fileTujuan.writeText(sb.toString())
+            
+        } catch (e: Exception) { 
+            e.printStackTrace()
+            val fileInternal = File(getExternalFilesDir(null), MASTER_JSONL)
+            fileInternal.writeText(jsonBaru)
+        }
     }
 
     private fun simpanFileBaru(namaFile: String, isi: String) {
-        tulisKeDownloads(namaFile, isi, "application/json", null)
+        try {
+            val folderDownload = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+            val folderPLA = File(folderDownload, "PLA_Data")
+            if (!folderPLA.exists()) folderPLA.mkdirs()
+            
+            val fileTujuan = File(folderPLA, namaFile)
+            fileTujuan.writeText(isi)
+            
+        } catch (e: Exception) {
+            e.printStackTrace()
+            val fileInternal = File(getExternalFilesDir(null), namaFile)
+            fileInternal.writeText(isi)
+        }
     }
 
     private fun muatKatalog() {
         val jsonString = assets.open("katalog_topik.json").bufferedReader().use { it.readText() }
         katalog = JSONObject(jsonString)
-
+        
         val kategoriList = mutableListOf<String>()
         katalog.keys().forEach { kategoriList.add(it) }
         kategoriList.addAll(perluasDaftar(daftarInti))
-
+        
         if (kategoriList.isEmpty()) {
             Toast.makeText(this, "Katalog JSON kosong.", Toast.LENGTH_SHORT).show()
             return
         }
 
         binding?.spinnerKategori?.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, kategoriList)
-
         binding?.spinnerKategori?.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: android.view.View?, position: Int, id: Long) {
                 try {
@@ -398,6 +396,7 @@ class MainActivity : AppCompatActivity() {
                     currentSubKategoriList = if (katalog.has(katTerpilih)) {
                         katalog.getJSONObject(katTerpilih).keys().asSequence().toList()
                     } else listOf("Umum", "Konsep", "Contoh", "Latihan")
+                    
                     binding?.spinnerSub?.adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item, currentSubKategoriList)
                 } catch (e: Exception) { e.printStackTrace() }
             }
@@ -413,6 +412,7 @@ class MainActivity : AppCompatActivity() {
                         val detailArr = katalog.getJSONObject(katTerpilih).getJSONArray(subTerpilih)
                         (0 until detailArr.length()).map { detailArr.getString(it) }
                     } else listOf("Penjelasan", "Tanya Jawab", "Ringkasan", "Studi Kasus")
+                    
                     binding?.spinnerDetail?.adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item, currentDetailList)
                 } catch (e: Exception) { e.printStackTrace() }
             }
@@ -426,11 +426,13 @@ class MainActivity : AppCompatActivity() {
         linearLayout.orientation = LinearLayout.VERTICAL
         linearLayout.setPadding(32, 32, 32, 32)
         linearLayout.setBackgroundColor(Color.BLACK)
+        
         val tv = TextView(this)
         tv.text = pesanError
         tv.setTextColor(Color.RED)
         tv.textSize = 16f
         tv.gravity = Gravity.START
+        
         linearLayout.addView(tv)
         scrollView.addView(linearLayout)
         setContentView(scrollView)
@@ -439,6 +441,7 @@ class MainActivity : AppCompatActivity() {
     private suspend fun generateJson(apiKey: String, topik: String, count: Int, gaya: String, bahasa: String): String? = withContext(Dispatchers.IO) {
         try {
             val url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=$apiKey"
+            
             val instruksiGaya = when {
                 gaya.contains("Singkat") -> "Jawaban sangat singkat, cukup 1 kalimat padat."
                 gaya.contains("Panjang") -> "Jawaban panjang dan mendalam, berupa paragraf penjelas lengkap."
@@ -446,9 +449,10 @@ class MainActivity : AppCompatActivity() {
                 gaya.contains("Formal") -> "Gunakan gaya bahasa formal dan baku."
                 else -> "Jawaban jelas dan lengkap, 2-4 kalimat."
             }
+            
             val sysPrompt = "Anda adalah generator dataset tanya-jawab dalam $bahasa untuk melatih AI. Balas HANYA JSON Array murni tanpa markdown. Format: [{\"id\": 1, \"topik\": \"$topik\", \"pertanyaan\": \"...\", \"jawaban\": \"...\"}]"
             val fullPrompt = "Buatkan $count pasang tanya-jawab yang edukatif, bervariasi, dan tidak berulang untuk topik: $topik. $instruksiGaya"
-
+            
             val jsonBody = JSONObject()
             val contents = JSONArray()
             val parts = JSONArray()
@@ -459,16 +463,16 @@ class MainActivity : AppCompatActivity() {
             content.put("parts", parts)
             contents.put(content)
             jsonBody.put("contents", contents)
-
+            
             val genConfig = JSONObject()
             genConfig.put("responseMimeType", "application/json")
             jsonBody.put("generationConfig", genConfig)
-
+            
             val request = Request.Builder()
                 .url(url)
                 .post(jsonBody.toString().toRequestBody("application/json".toMediaType()))
                 .build()
-
+            
             val response = client.newCall(request).execute()
             if (response.isSuccessful) {
                 val respBody = response.body?.string() ?: return@withContext null
