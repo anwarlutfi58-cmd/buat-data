@@ -1,302 +1,58 @@
 {
-  "Indonesia": {
-    "Bahasa Indonesia": ["Tata Bahasa", "Ejaan PUEBI", "Pantun", "Puisi", "Cerpen", "Pidato", "Surat Resmi", "Peribahasa", "Sinonim Antonim", "Majas", "Paragraf", "Kalimat Efektif"],
-    "Sejarah Indonesia": ["Kerajaan Nusantara", "Kolonialisme", "Pergerakan Nasional", "Proklamasi", "Orde Lama", "Orde Baru", "Reformasi", "Pahlawan Nasional"],
-    "Geografi Indonesia": ["Provinsi dan Ibu Kota", "Gunung", "Sungai dan Danau", "Pulau", "Budaya Daerah", "Pariwisata", "Flora Fauna"],
-    "Pancasila dan UUD": ["Sila Pancasila", "Pembukaan UUD 1945", "Hak dan Kewajiban", "Lembaga Negara", "Lambang Negara"],
-    "Budaya Nusantara": ["Tari Tradisional", "Pakaian Adat", "Rumah Adat", "Senjata Tradisional", "Upacara Adat", "Kuliner Daerah", "Alat Musik Daerah"],
-    "Tokoh Indonesia": ["Presiden RI", "Sastrawan", "Ilmuwan", "Atlet", "Seniman"],
-    "Hukum Indonesia": ["Lalu Lintas", "Perlindungan Konsumen", "Hukum Pidana Dasar", "Hukum Perdata Dasar", "SIM dan Kendaraan"]
+  "Matematika": {
+    "Aljabar": ["Persamaan Linear", "Pertidaksamaan", "Fungsi Kuadrat", "Polinomial", "Matriks", "Determinan", "Invers Matriks", "SPLDV", "SPLTV"],
+    "Geometri": ["Segitiga", "Persegi", "Lingkaran", "Bangun Ruang", "Volume", "Luas Permukaan", "Trigonometri", "Vektor", "Transformasi Geometri"],
+    "Kalkulus": ["Limit Fungsi", "Turunan", "Integral", "Aplikasi Turunan", "Aplikasi Integral", "Deret Tak Hingga"],
+    "Statistika": ["Mean Median Modus", "Simpangan Baku", "Distribusi Normal", "Probabilitas", "Regresi Linear", "Uji Hipotesis"],
+    "Bilangan": ["Bilangan Bulat", "Bilangan Pecahan", "Bilangan Desimal", "FPB KPK", "Bilangan Prima", "Teori Bilangan"]
   },
-  "Pertanyaan": {
-    "Pengetahuan Umum": ["Ibu Kota Negara", "Tokoh Dunia", "Penemuan Penting", "Rekor Dunia", "Bendera Negara", "Mata Uang"],
-    "Sains Populer": ["Mengapa Langit Biru", "Cara Kerja Vaksin", "Apa Itu Gravitasi", "Gerhana", "Pelangi", "Gempa Bumi"],
-    "Teknologi": ["Cara Kerja Internet", "Apa Itu AI", "Keamanan Password", "Cloud Computing", "Smartphone", "Blockchain"],
-    "Kesehatan": ["Gizi Seimbang", "Olahraga Rutin", "Kesehatan Mental", "Pertolongan Pertama", "Vitamin", "Tidur Sehat"],
-    "Matematika": ["Aritmatika", "Aljabar", "Geometri", "Statistika", "Logika", "Pecahan", "Persamaan"],
-    "Fisika": ["Hukum Newton", "Listrik Magnet", "Optik", "Termodinamika", "Gelombang Bunyi", "Energi"],
-    "Kimia": ["Tabel Periodik", "Reaksi Kimia", "Asam Basa", "Kimia Organik", "Larutan"],
-    "Biologi": ["Sel dan Jaringan", "Fotosintesis", "Sistem Tubuh", "Ekosistem", "Genetika", "Evolusi"],
-    "Astronomi": ["Tata Surya", "Bintang dan Galaksi", "Fase Bulan", "Luar Angkasa", "Planet"],
-    "Ekonomi": ["Inflasi", "Permintaan Penawaran", "Pajak", "Menabung", "Investasi Pemula", "UMKM"],
-    "Agama Islam": ["Rukun Islam", "Rukun Iman", "Fiqih Ibadah", "Sejarah Nabi", "Asmaul Husna", "Doa Harian", "Hadits Pilihan"],
-    "Agama Lain": ["Kisah Alkitab", "Ajaran Kasih", "Dharma", "Kisah Ramayana"],
-    "Pemrograman": ["Kotlin", "Python", "HTML CSS", "JavaScript", "SQL", "AI Machine Learning", "Prompt Engineering"],
-    "Sejarah Dunia": ["Perang Dunia 1", "Perang Dunia 2", "Peradaban Kuno", "Revolusi Industri", "Tokoh Dunia"],
-    "Olahraga": ["Sepak Bola", "Bulu Tangkis", "Basket", "Voli", "Renang", "Pencak Silat"],
-    "Seni": ["Seni Rupa", "Notasi Musik", "Genre Musik", "Teater"],
-    "Gaya Hidup": ["Manajemen Stres", "Mindfulness", "Produktivitas", "Komunikasi"],
-    "Lingkungan": ["Daur Ulang", "Pemanasan Global", "Energi Terbarukan", "Konservasi"],
-    "Parenting": ["Tumbuh Kembang Anak", "Pola Asuh", "Pendidikan Karakter"],
-    "Psikologi": ["Motivasi", "Emosi", "Kebiasaan", "Pengambilan Keputusan"]
+  "Fisika": {
+    "Mekanika": ["Hukum Newton", "Gerak Lurus", "Gerak Parabola", "Usaha dan Energi", "Momentum", "Tumbukan", "Rotasi Benda Tegar"],
+    "Termodinamika": ["Kalor", "Suhu", "Pemuaian", "Hukum Termodinamika", "Mesin Kalor", "Entropi"],
+    "Gelombang": ["Gelombang Mekanik", "Gelombang Elektromagnetik", "Bunyi", "Cahaya", "Optik Geometri", "Optik Fisika", "Interferensi", "Difraksi"],
+    "Listrik Magnet": ["Hukum Coulomb", "Medan Listrik", "Potensial Listrik", "Arus Listrik", "Hukum Ohm", "Rangkaian Listrik", "Induksi Elektromagnetik"],
+    "Fisika Modern": ["Relativitas Khusus", "Efek Fotolistrik", "Dualisme Gelombang Partikel", "Model Atom", "Radioaktivitas", "Reaksi Nuklir"]
   },
-  "Jawaban": {
-    "Jawaban Singkat": ["1 Kalimat", "Poin-poin", "Definisi Padat"],
-    "Jawaban Sedang": ["2-3 Kalimat", "Dengan Contoh", "Dengan Analogi"],
-    "Jawaban Lengkap": ["Paragraf Penjelas", "Langkah demi Langkah", "Dengan Fakta dan Angka", "Dengan Kesimpulan"]
+  "Kimia": {
+    "Kimia Dasar": ["Struktur Atom", "Sistem Periodik", "Ikatan Kimia", "Tata Nama Senyawa", "Stoikiometri", "Larutan"],
+    "Kimia Organik": ["Hidrokarbon", "Alkohol", "Eter", "Aldehid", "Keton", "Asam Karboksilat", "Ester", "Benzena", "Polimer"],
+    "Kimia Anorganik": ["Asam Basa", "Garam", "Redoks", "Elektrokimia", "Sel Volta", "Sel Elektrolisis"],
+    "Kimia Fisika": ["Termokimia", "Laju Reaksi", "Kesetimbangan Kimia", "pH Larutan", "Koloid"],
+    "Biokimia": ["Karbohidrat", "Protein", "Lemak", "Vitamin", "Enzim", "Metabolisme"]
+  },
+  "Biologi": {
+    "Sel": ["Struktur Sel", "Organel Sel", "Transport Membran", "Pembelahan Sel", "Mitosis", "Meiosis"],
+    "Genetika": ["DNA RNA", "Replikasi DNA", "Transkripsi", "Translasi", "Mutasi Gen", "Hukum Mendel", "Pewarisan Sifat"],
+    "Ekologi": ["Ekosistem", "Rantai Makanan", "Jaring Makanan", "Siklus Biogeokimia", "Populasi", "Komunitas", "Biodiversitas"],
+    "Anatomi Manusia": ["Sistem Pencernaan", "Sistem Pernapasan", "Sistem Peredaran Darah", "Sistem Saraf", "Sistem Endokrin", "Sistem Reproduksi"],
+    "Botani": ["Fotosintesis", "Struktur Tumbuhan", "Reproduksi Tumbuhan", "Hormon Tumbuhan", "Klasifikasi Tumbuhan"],
+    "Zoologi": ["Klasifikasi Hewan", "Sistem Gerak Hewan", "Sistem Saraf Hewan", "Perilaku Hewan", "Evolusi Hewan"]
+  },
+  "Bahasa Indonesia": {
+    "Tata Bahasa": ["Kata Baku", "Kalimat Efektif", "Paragraf", "Konjungsi", "Preposisi", "Imbuhan"],
+    "Sastra": ["Puisi", "Cerpen", "Novel", "Drama", "Pantun", "Syair", "Gurindam"],
+    "Menulis": ["Esai", "Artikel", "Laporan", "Surat Resmi", "Pidato", "Resensi"],
+    "Membaca": ["Pemahaman Bacaan", "Analisis Teks", "Ide Pokok", "Simpulan", "Inferensi"]
+  },
+  "Bahasa Inggris": {
+    "Grammar": ["Tenses", "Passive Voice", "Reported Speech", "Conditional Sentences", "Relative Clauses", "Gerund Infinitive"],
+    "Vocabulary": ["Daily Conversation", "Business English", "Academic Words", "Idioms", "Phrasal Verbs", "Synonyms Antonyms"],
+    "Writing": ["Essay Writing", "Letter Writing", "Report Writing", "Creative Writing", "Summary Writing"],
+    "Reading": ["Reading Comprehension", "Skimming Scanning", "Main Idea", "Inference Questions", "Vocabulary in Context"]
+  },
+  "Sejarah Indonesia": {
+    "Zaman Praaksara": ["Megalitikum", "Neolitikum", "Paleolitikum", "Manusia Purba", "Kebudayaan Bacson Hoabinh"],
+    "Kerajaan Hindu Buddha": ["Kutai", "Tarumanegara", "Sriwijaya", "Mataram Kuno", "Majapahit", "Singasari"],
+    "Kerajaan Islam": ["Samudera Pasai", "Demak", "Mataram Islam", "Gowa Tallo", "Ternate Tidore", "Aceh Darussalam"],
+    "Kolonialisme": ["VOC", "Tanam Paksa", "Politik Etis", "Pergerakan Nasional", "Sumpah Pemuda", "Proklamasi"],
+    "Orde Lama": ["Demokrasi Liberal", "Demokrasi Terpimpin", "NASAKOM", "G30S PKI"],
+    "Orde Baru": ["Pembangunan", "Repelita", "Dwifungsi ABRI", "Reformasi 1998"]
+  },
+  "Islam": {
+    "Aqidah": ["Rukun Iman", "Sifat Allah", "Nama Nama Allah", "Iman Kepada Malaikat", "Iman Kepada Kitab", "Iman Kepada Rasul"],
+    "Fiqih": ["Shalat", "Puasa", "Zakat", "Haji", "Muamalah", "Jenazah", "Thaharah"],
+    "Akhlak": ["Akhlak Terpuji", "Akhlak Tercela", "Adab Bergaul", "Adab Belajar", "Adab Makan Minum"],
+    "Sirah": ["Nabi Muhammad SAW", "Khulafaur Rasyidin", "Bani Umayyah", "Bani Abbasiyah", "Tokoh Ulama"],
+    "Al Quran": ["Tafsir Juz Amma", "Tajwid", "Asbabun Nuzul", "Makkiyah Madaniyah", "Ijaz Al Quran"]
   }
-  ,
-  "Bahasa Dunia": {
-    "Bahasa Inggris": ["Grammar", "Tenses", "Vocabulary", "Idioms", "Conversation", "Business English", "IELTS", "TOEFL", "Phrasal Verbs", "Pronunciation"],
-    "Bahasa Arab": ["Nahwu", "Shorof", "Mufradat", "Percakapan", "Terjemahan", "Kaligrafi", "Balaghah"],
-    "Bahasa Mandarin": ["Hanzi", "Pinyin", "Tata Bahasa", "HSK 1-6", "Percakapan", "Chengyu"],
-    "Bahasa Jepang": ["Hiragana", "Katakana", "Kanji", "Keigo", "JLPT N5-N1", "Percakapan"],
-    "Bahasa Korea": ["Hangul", "Tata Bahasa", "TOPIK", "Percakapan", "Drama Korea"],
-    "Bahasa Prancis": ["Tata Bahasa", "Kosakata", "Percakapan", "DELF"],
-    "Bahasa Jerman": ["Tata Bahasa", "Kosakata", "Percakapan", "Goethe Zertifikat"],
-    "Bahasa Spanyol": ["Tata Bahasa", "Kosakata", "Percakapan", "DELE"],
-    "Bahasa Daerah": ["Jawa Krama", "Sunda Lemes", "Bali", "Minang", "Batak", "Bugis", "Madura", "Aceh", "Papua"]
-  },
-  "Sains Lanjut": {
-    "Matematika Lanjut": ["Kalkulus", "Matriks", "Trigonometri", "Peluang", "Kombinatorika", "Teori Bilangan", "Persamaan Diferensial"],
-    "Fisika Lanjut": ["Relativitas", "Fisika Kuantum", "Nuklir", "Partikel", "Astrofisika", "Fluida"],
-    "Kimia Lanjut": ["Termokimia", "Elektrokimia", "Polimer", "Biokimia", "Analitik", "Koloid"],
-    "Biologi Lanjut": ["Mikrobiologi", "Bioteknologi", "Anatomi", "Fisiologi", "Taksonomi", "Ekologi Lanjut"],
-    "Ilmu Bumi": ["Geologi", "Meteorologi", "Oseanografi", "Vulkanologi", "Paleontologi", "Seismologi"]
-  },
-  "Teknologi Lanjut": {
-    "Kecerdasan Buatan": ["Machine Learning", "Deep Learning", "Neural Network", "Computer Vision", "NLP", "Prompt Engineering", "Dataset Training", "Evaluasi Model"],
-    "Pemrograman": ["Kotlin", "Python", "JavaScript", "Java", "C++", "Go", "Rust", "PHP", "Swift", "Dart Flutter"],
-    "Web Development": ["HTML", "CSS", "React", "Vue", "Node.js", "REST API", "GraphQL", "Next.js"],
-    "Mobile Development": ["Android Native", "iOS Swift", "Flutter", "React Native", "Kotlin Multiplatform"],
-    "Database": ["SQL", "MySQL", "PostgreSQL", "MongoDB", "Firebase", "Redis", "Indexing"],
-    "DevOps dan Cloud": ["Docker", "Kubernetes", "AWS", "Google Cloud", "CI CD", "Linux", "Git"],
-    "Keamanan Siber": ["Etical Hacking", "Enkripsi", "Firewall", "Malware", "Phishing", "Forensik Digital"],
-    "Jaringan Komputer": ["TCP IP", "Routing", "DNS", "VPN", "Subnetting", "Wireless"]
-  },
-  "Bisnis dan Keuangan": {
-    "Kewirausahaan": ["Memulai Usaha", "Business Plan", "UMKM", "Franchise", "Startup", "Pitching"],
-    "Pemasaran": ["Digital Marketing", "SEO", "Media Sosial", "Branding", "Copywriting", "Iklan Berbayar"],
-    "Manajemen": ["Kepemimpinan", "SDM", "Operasional", "Strategi", "Pengambilan Keputusan"],
-    "Investasi": ["Saham", "Reksadana", "Obligasi", "Emas", "Properti", "Kripto", "Diversifikasi"],
-    "Akuntansi": ["Jurnal", "Neraca", "Laba Rugi", "Arus Kas", "Perpajakan", "Audit"],
-    "Ekonomi Makro": ["Inflasi", "Suku Bunga", "Kebijakan Moneter", "APBN", "Pertumbuhan Ekonomi", "Pengangguran"]
-  },
-  "Kesehatan dan Medis": {
-    "Kedokteran Umum": ["Anatomi Tubuh", "Sistem Organ", "Penyakit Umum", "Diagnosis", "Obat-obatan"],
-    "Gizi dan Diet": ["Makronutrien", "Mikronutrien", "Menu Seimbang", "Diet Sehat", "Kalori"],
-    "Kebugaran": ["Pemanasan", "Latihan Kekuatan", "Kardio", "Stretching", "Program Latihan"],
-    "Kesehatan Mental": ["Stres", "Kecemasan", "Depresi", "Mindfulness", "Terapi", "Tidur Berkualitas"],
-    "Keperawatan": ["Perawatan Pasien", "Tanda Vital", "Pertolongan Pertama", "Etika Perawat"],
-    "Farmasi": ["Jenis Obat", "Dosis", "Interaksi Obat", "Herbal", "Suplemen"],
-    "Kesehatan Ibu Anak": ["Kehamilan", "Persalinan", "ASI", "Imunisasi", "Tumbuh Kembang"]
-  },
-  "Seni dan Kreativitas": {
-    "Seni Rupa": ["Menggambar", "Melukis", "Warna", "Komposisi", "Perspektif", "Sketsa", "Digital Art"],
-    "Musik": ["Notasi", "Gitar", "Piano", "Vokal", "Aransemen", "Genre Musik", "Produksi Musik"],
-    "Tari": ["Tari Tradisional", "Tari Modern", "Koreografi", "Balet", "Hip Hop"],
-    "Sastra": ["Puisi", "Cerpen", "Novel", "Naskah Drama", "Penulisan Kreatif", "Editing"],
-    "Desain": ["Desain Grafis", "UI UX", "Tipografi", "Logo", "Photoshop", "Illustrator", "Figma"],
-    "Fotografi": ["Komposisi", "Pencahayaan", "Portrait", "Landscape", "Editing Foto"],
-    "Film dan Video": ["Sinematografi", "Editing Video", "Storyboard", "Penulisan Naskah", "Animasi"]
-  },
-  "Masakan dan Kuliner": {
-    "Masakan Nusantara": ["Rendang", "Soto", "Nasi Goreng", "Gudeg", "Pempek", "Rawon", "Sate"],
-    "Masakan Dunia": ["Italia", "Jepang", "Korea", "China", "India", "Arab", "Meksiko"],
-    "Kue dan Pastry": ["Roti", "Kue Basah", "Kue Kering", "Cake", "Donat", "Puding"],
-    "Minuman": ["Kopi", "Teh", "Jamu", "Smoothie", "Mocktail", "Es Campur"],
-    "Teknik Memasak": ["Menumis", "Merebus", "Mengukus", "Memanggang", "Menggoreng", "Fermentasi"]
-  },
-  "Pertanian dan Alam": {
-    "Pertanian": ["Padi", "Sayuran", "Buah-buahan", "Pupuk", "Irigasi", "Hidroponik", "Organik"],
-    "Peternakan": ["Ayam", "Sapi", "Kambing", "Lele", "Pakan", "Kandang"],
-    "Perkebunan": ["Kelapa Sawit", "Karet", "Kopi", "Kakao", "Teh", "Cengkeh"],
-    "Perikanan": ["Budidaya Ikan", "Tambak", "Pakan Ikan", "Akuarium", "Penangkapan"],
-    "Kehutanan": ["Reboisasi", "Hasil Hutan", "Konservasi", "Kayu", "Madu Hutan"]
-  },
-  "Parenting dan Pendidikan": {
-    "Tumbuh Kembang": ["Bayi", "Balita", "Anak Usia Dini", "Remaja", "Milestone"],
-    "Pola Asuh": ["Disiplin Positif", "Komunikasi Anak", "Tantrum", "Screen Time", "Kemandirian"],
-    "Pendidikan Karakter": ["Jujur", "Tanggung Jawab", "Empati", "Kerja Sama", "Percaya Diri"],
-    "Metode Belajar": ["Membaca Efektif", "Menghafal", "Mind Map", "Belajar Aktif", "Manajemen Waktu"],
-    "Pendidikan Formal": ["PAUD", "SD", "SMP", "SMA", "Kurikulum", "Homeschooling"]
-  },
-  "Psikologi dan Pengembangan Diri": {
-    "Psikologi Dasar": ["Kepribadian", "Emosi", "Persepsi", "Memori", "Motivasi", "Perilaku"],
-    "Pengembangan Diri": ["Goal Setting", "Kebiasaan Baik", "Disiplin", "Percaya Diri", "Resiliensi"],
-    "Komunikasi": ["Public Speaking", "Mendengar Aktif", "Negosiasi", "Persuasi", "Bahasa Tubuh"],
-    "Karier": ["CV dan Lamaran", "Wawancara Kerja", "Networking", "Promosi", "Pindah Karier"],
-    "Hubungan Sosial": ["Pertemanan", "Keluarga", "Pasangan", "Konflik", "Batasan Sehat"]
-  },
-  "Hukum dan Pemerintahan": {
-    "Hukum Pidana": ["Tindak Pidana", "Proses Pengadilan", "Sanksi", "KUHP", "Hak Tersangka"],
-    "Hukum Perdata": ["Perjanjian", "Waris", "Perkawinan", "Ganti Rugi", "Sengketa"],
-    "Hukum Bisnis": ["Kontrak", "Merek Dagang", "Hak Cipta", "Paten", "Perseroan"],
-    "Pemerintahan": ["Struktur Negara", "DPR MPR", "Pemilu", "Otonomi Daerah", "ASN"],
-    "Hukum Internasional": ["PBB", "Perjanjian Internasional", "Hak Asasi Manusia", "Hukum Laut"]
-  },
-  "Sejarah dan Peradaban": {
-    "Peradaban Kuno": ["Mesir Kuno", "Yunani Kuno", "Romawi", "Mesopotamia", "Maya", "China Kuno"],
-    "Sejarah Asia": ["Dinasti China", "Samurai Jepang", "Kerajaan India", "Khmer", "Majapahit", "Sriwijaya"],
-    "Sejarah Eropa": ["Abad Pertengahan", "Renaissance", "Revolusi Prancis", "Penjelajahan Samudra"],
-    "Perang Besar": ["Perang Dunia 1", "Perang Dunia 2", "Perang Dingin", "Perang Vietnam", "Perang Saudara"],
-    "Tokoh Sejarah": ["Nabi dan Rasul", "Filsuf", "Penemu", "Jenderal", "Reformator"]
-  },
-  "Geografi dan Wisata": {
-    "Wisata Indonesia": ["Bali", "Yogyakarta", "Labuan Bajo", "Raja Ampat", "Bromo", "Danau Toba", "Borobudur"],
-    "Wisata Dunia": ["Eropa", "Asia Timur", "Timur Tengah", "Amerika", "Afrika", "Australia"],
-    "Keajaiban Alam": ["Gunung", "Air Terjun", "Gua", "Pantai", "Hutan", "Danau", "Gurun"],
-    "Geografi Fisik": ["Iklim", "Cuaca", "Benua", "Samudra", "Lempeng Tektonik", "Siklus Air"],
-    "Transportasi": ["Penerbangan", "Kereta Api", "Kapal Laut", "Logistik", "Navigasi"]
-  },
-  "Olahraga Lengkap": {
-    "Sepak Bola": ["Aturan", "Posisi", "Formasi", "Liga Dunia", "Teknik", "Taktik", "Wasit"],
-    "Bulu Tangkis": ["Aturan", "Servis", "Smash", "Footwork", "Tokoh Indonesia"],
-    "Basket": ["Aturan", "Dribble", "Shooting", "Posisi", "NBA"],
-    "Bela Diri": ["Pencak Silat", "Karate", "Taekwondo", "Judo", "Silat", "Muay Thai", "Boxing"],
-    "Olahraga Air": ["Renang", "Selam", "Selancar", "Dayung", "Polo Air"],
-    "Atletik": ["Lari", "Lompat", "Lempar", "Maraton", "Estafet"],
-    "Olahraga Lain": ["Voli", "Tenis", "Golf", "Panahan", "Angkat Besi", "Balap", "Esports"]
-  },
-  "Agama dan Spiritual": {
-    "Islam Dasar": ["Rukun Islam", "Rukun Iman", "Syahadat", "Salat", "Puasa", "Zakat", "Haji"],
-    "Fiqih": ["Thaharah", "Salat Jamaah", "Puasa Sunnah", "Muamalah", "Waris Islam", "Nikah"],
-    "Hadits dan Tafsir": ["Hadits Shahih", "Asbabun Nuzul", "Tafsir Surah Pendek", "Kisah Quran"],
-    "Sejarah Islam": ["Khulafaur Rasyidin", "Dinasti Umayyah", "Abbasiyah", "Wali Songo", "Peradaban Islam"],
-    "Kristen": ["Kisah Alkitab", "Ajaran Yesus", "Tokoh Alkitab", "Perjanjian Lama", "Perjanjian Baru"],
-    "Hindu": ["Dharma", "Karma", "Dewa Dewi", "Kisah Ramayana", "Upacara Hindu"],
-    "Buddha": ["Empat Kebenaran", "Jalan Mulia", "Kisah Sang Buddha", "Meditasi"]
-  },
-  "Lingkungan dan Energi": {
-    "Isu Lingkungan": ["Pemanasan Global", "Polusi", "Deforestasi", "Sampah Plastik", "Kepunahan Spesies"],
-    "Energi Terbarukan": ["Tenaga Surya", "Angin", "Air", "Panas Bumi", "Biomassa", "Panel Surya"],
-    "Konservasi": ["Daur Ulang", "Hemat Energi", "Taman Nasional", "Satwa Langka", "Reboisasi"],
-    "Bencana Alam": ["Gempa", "Gunung Meletus", "Banjir", "Tsunami", "Longsor", "Kekeringan", "Mitigasi"]
-  },
-  "Otomotif dan Teknik": {
-    "Mobil": ["Mesin Mobil", "Transmisi", "Perawatan", "Listrik Mobil", "Rem", "Suspensi"],
-    "Motor": ["Mesin Motor", "Karburator", "Injeksi", "Perawatan Motor", "Modifikasi"],
-    "Teknik Mesin": ["Termodinamika", "Material", "CAD", "Manufaktur", "Robotika"],
-    "Teknik Sipil": ["Bangunan", "Jembatan", "Beton", "Struktur", "Konstruksi"],
-    "Teknik Elektro": ["Rangkaian", "Elektronika", "Mikrokontroler", "Arduino", "IoT"],
-    "Penerbangan": ["Prinsip Terbang", "Navigasi Udara", "Bandara", "Pesawat", "Drone"]
-  },
-  "Media dan Jurnalistik": {
-    "Jurnalistik": ["Berita", "Wawancara", "Reportase", "Kode Etik", "Judul Berita", "5W 1H"],
-    "Media Sosial": ["Instagram", "TikTok", "YouTube", "Twitter X", "Konten Kreator", "Algoritma"],
-    "Periklanan": ["Iklan Digital", "Brand Awareness", "Campaign", "Target Audiens", "Analitik"],
-    "Hubungan Masyarakat": ["Press Release", "Citra Perusahaan", "Manajemen Krisis", "Event"],
-    "Broadcasting": ["Penyiaran", "Podcast", "Radio", "Televisi", "Voice Over"]
-  },
-  "Mode dan Gaya Hidup": {
-    "Fashion": ["Padu Padan", "Warna", "Gaya Klasik", "Streetwear", "Busana Muslim", "Batik"],
-    "Kecantikan": ["Perawatan Kulit", "Makeup", "Rambut", "Skincare Routine", "Parfum"],
-    "Interior": ["Dekorasi Rumah", "Minimalis", "Pencahayaan", "Furnitur", "Warna Ruangan"],
-    "Hobi": ["Berkebun", "Memancing", "Koleksi", "Kerajinan Tangan", "Board Game", "Traveling"],
-    "Etika dan Sopan Santun": ["Tata Krama", "Etika Makan", "Etika Kerja", "Pergaulan", "Ucapan"]
-  },
-  "Format Jawaban": {
-    "Singkat": ["1 Kalimat", "Poin-poin", "Definisi Padat", "Ya atau Tidak dengan Alasan"],
-    "Sedang": ["2-3 Kalimat", "Dengan Contoh", "Dengan Analogi", "Sebab Akibat"],
-    "Panjang": ["Paragraf Penjelas", "Langkah demi Langkah", "Dengan Fakta dan Angka", "Dengan Kesimpulan", "Pro dan Kontra"],
-    "Gaya Khusus": ["Bahasa Santai", "Bahasa Formal", "Untuk Anak", "Untuk Pemula", "Studi Kasus"]
-  }
-},
-  "Pelajaran SD": {
-    "Bahasa Indonesia SD": ["Membaca Nyaring", "Menulis Tegak Bersambung", "Mendongeng", "Karangan Sederhana", "Puisi Anak", "Pantun Anak", "Cerita Rakyat", "Surat Pribadi", "Kalimat Tanya", "Kalimat Perintah", "Kata Baku", "Sinonim Antonim Dasar", "Majas Personifikasi", "Paragraf Narasi", "Laporan Pengamatan"],
-    "Matematika SD": ["Penjumlahan", "Pengurangan", "Perkalian", "Pembagian", "Pecahan Dasar", "Desimal", "Persen", "Bangun Datar", "Bangun Ruang", "Keliling dan Luas", "Volume", "Pengukuran Waktu", "Pengukuran Panjang", "Pengukuran Berat", "Statistika Dasar", "Diagram Batang", "KPK dan FPB", "Bilangan Bulat", "Skala dan Perbandingan", "Debit"],
-    "IPA SD": ["Bagian Tubuh Tumbuhan", "Fotosintesis Dasar", "Daur Hidup Hewan", "Metamorfosis", "Rantai Makanan", "Ekosistem Sederhana", "Tata Surya", "Bumi dan Bulan", "Gerhana", "Sifat Benda", "Perubahan Wujud Benda", "Gaya dan Gerak", "Energi dan Perubahannya", "Bunyi dan Cahaya", "Listrik Sederhana", "Magnet", "Sumber Daya Alam", "Pencemaran Lingkungan", "Sistem Pencernaan Manusia", "Sistem Pernapasan"],
-    "IPS SD": ["Peta dan Denah", "Kenampakan Alam Indonesia", "Keragaman Suku Bangsa", "Kegiatan Ekonomi", "Sejarah Hindu Buddha", "Sejarah Islam di Indonesia", "Penjajahan Belanda", "Perjuangan Kemerdekaan", "Proklamasi", "Pahlawan Nasional", "Koperasi", "APBN Sederhana", "Interaksi Antardaerah", "ASEAN Dasar", "Globalisasi Sederhana"],
-    "PKn SD": ["Pancasila Sila 1-5", "Hak dan Kewajiban Anak", "Aturan di Rumah", "Aturan di Sekolah", "Musyawarah", "Gotong Royong", "Sumpah Pemuda", "Lambang Garuda", "Bhinneka Tunggal Ika", "Cinta Tanah Air", "Demokrasi Sederhana"],
-    "Seni Budaya dan PJOK SD": ["Menggambar Bentuk", "Mewarnai", "Kolase", "Origami", "Lagu Daerah", "Alat Musik Ritmis", "Tari Kreasi Anak", "Senam Lantai", "Permainan Bola Kecil", "Permainan Bola Besar", "Atletik Dasar", "Renang Dasar", "Budaya Hidup Sehat"]
-  },
-  "Pelajaran SMP": {
-    "Bahasa Indonesia SMP": ["Teks Deskripsi", "Teks Narasi", "Teks Eksposisi", "Teks Prosedur", "Teks Laporan", "Teks Eksplanasi", "Teks Diskusi", "Teks Persuasi", "Teks Drama", "Puisi Lama dan Baru", "Cerpen", "Novel Remaja", "Surat Dinas", "Pidato Persuasif", "Kalimat Majemuk", "Frasa dan Klausa", "Ejaan PUEBI", "Resensi Buku", "Menulis Karya Ilmiah Remaja"],
-    "Bahasa Inggris SMP": ["Simple Present Tense", "Present Continuous", "Simple Past Tense", "Present Perfect", "Future Tense", "Passive Voice", "Conditional Sentence", "Direct Indirect Speech", "Descriptive Text", "Narrative Text", "Recount Text", "Procedure Text", "Report Text", "Vocabulary Building", "Pronunciation", "Reading Comprehension", "Writing Paragraph"],
-    "Matematika SMP": ["Bilangan Bulat dan Rasional", "Bentuk Aljabar", "Persamaan Linear Satu Variabel", "Pertidaksamaan Linear", "Sistem Persamaan Linear Dua Variabel", "Himpunan", "Relasi dan Fungsi", "Persamaan Garis Lurus", "Teorema Pythagoras", "Lingkaran", "Bangun Ruang Sisi Datar", "Bangun Ruang Sisi Lengkung", "Kesebangunan dan Kekongruenan", "Statistika", "Peluang", "Pola Bilangan", "Barisan dan Deret"],
-    "IPA Fisika SMP": ["Besaran dan Satuan", "Gerak Lurus", "Hukum Newton", "Usaha dan Energi", "Pesawat Sederhana", "Tekanan Zat Padat Cair Gas", "Getaran dan Gelombang", "Bunyi", "Cahaya dan Optik", "Suhu dan Kalor", "Perpindahan Kalor", "Listrik Statis", "Listrik Dinamis", "Rangkaian Listrik", "Kemagnetan", "Induksi Elektromagnetik", "Tata Surya"],
-    "IPA Kimia SMP": ["Zat dan Wujudnya", "Perubahan Fisika dan Kimia", "Unsur Senyawa Campuran", "Asam Basa Garam", "Indikator Asam Basa", "Sistem Periodik Unsur", "Atom Ion Molekul", "Pencemaran Lingkungan", "Bahan Kimia dalam Kehidupan", "Aditif dan Adiktif"],
-    "IPA Biologi SMP": ["Ciri-ciri Makhluk Hidup", "Klasifikasi Makhluk Hidup", "Organisasi Kehidupan", "Sistem Gerak Manusia", "Sistem Pencernaan", "Sistem Pernapasan", "Sistem Peredaran Darah", "Sistem Ekskresi", "Sistem Reproduksi", "Sistem Koordinasi", "Struktur Tumbuhan", "Fotosintesis", "Gerak pada Tumbuhan", "Keanekaragaman Hayati", "Ekosistem", "Pencemaran Lingkungan", "Bioteknologi"],
-    "IPS Sejarah SMP": ["Kerajaan Hindu Buddha", "Kerajaan Islam", "Masa Penjajahan Eropa", "Pergerakan Nasional", "Pendudukan Jepang", "Proklamasi Kemerdekaan", "Revolusi Fisik", "Demokrasi Liberal", "Orde Lama", "Orde Baru", "Reformasi"],
-    "IPS Geografi SMP": ["Keragaman Bentuk Muka Bumi", "Atmosfer dan Cuaca", "Hidrosfer", "Dinamika Kependudukan", "Lingkungan Hidup", "Pembangunan Berkelanjutan"],
-    "IPS Ekonomi SMP": ["Kelangkaan dan Kebutuhan", "Tindakan Ekonomi", "Permintaan dan Penawaran", "Pasar", "Lembaga Keuangan", "Uang dan Perbankan", "Koperasi", "Perdagangan Internasional", "APBN dan APBD"],
-    "IPS Sosiologi SMP": ["Interaksi Sosial", "Sosialisasi", "Nilai dan Norma", "Penyimpangan Sosial", "Pengendalian Sosial", "Lembaga Sosial"],
-    "PKn SMP": ["Pancasila sebagai Dasar Negara", "UUD 1945", "Norma dan Keadilan", "Hak Asasi Manusia", "Kedaulatan Rakyat", "Otonomi Daerah", "Demokrasi Pancasila", "Sistem Hukum dan Peradilan", "Wawasan Nusantara", "Ketahanan Nasional"],
-    "Seni Budaya dan PJOK SMP": ["Seni Rupa Terapan", "Seni Musik Tradisional", "Seni Tari Kreasi", "Teater Daerah", "Permainan Bola Besar Lanjut", "Permainan Bola Kecil Lanjut", "Atletik Lanjut", "Bela Diri", "Aktivitas Kebugaran Jasmani", "Senam Irama"]
-  },
-  "Pelajaran SMA IPA": {
-    "Matematika SMA IPA": ["Eksponen dan Logaritma", "Persamaan Kuadrat", "Fungsi Kuadrat", "Sistem Persamaan Linear", "Trigonometri", "Lingkaran", "Matriks", "Program Linear", "Vektor", "Limit Fungsi", "Turunan", "Integral", "Statistika Lanjut", "Peluang Lanjut", "Barisan dan Deret Lanjut", "Transformasi Geometri", "Logika Matematika"],
-    "Fisika SMA": ["Kinematika Gerak Lurus", "Kinematika Gerak Melingkar", "Kinematika Parabola", "Dinamika Partikel", "Dinamika Rotasi", "Usaha Energi Momentum", "Gravitasi Newton", "Elastisitas dan Hukum Hooke", "Fluida Statis", "Fluida Dinamis", "Teori Kinetik Gas", "Termodinamika", "Gelombang Mekanik", "Gelombang Bunyi", "Gelombang Cahaya", "Optik Geometri", "Listrik Statis", "Arus Searah", "Magnet", "Induksi Elektromagnetik", "Arus Bolak-balik", "Fisika Modern", "Radioaktivitas", "Relativitas Khusus"],
-    "Kimia SMA": ["Struktur Atom", "Sistem Periodik", "Ikatan Kimia", "Bentuk Molekul", "Stoikiometri", "Termokimia", "Laju Reaksi", "Kesetimbangan Kimia", "Larutan Asam Basa", "Stoikiometri Larutan", "Hidrolisis Garam", "Larutan Penyangga", "Kelarutan dan Ksp", "Sistem Koloid", "Sifat Koligatif Larutan", "Redoks dan Sel Elektrokimia", "Kimia Unsur", "Senyawa Karbon", "Benzena dan Turunannya", "Makromolekul"],
-    "Biologi SMA": ["Ruang Lingkup Biologi", "Keanekaragaman Hayati", "Virus", "Archaebacteria Eubacteria", "Protista", "Fungi", "Plantae", "Animalia", "Ekosistem", "Lingkungan dan Perubahan", "Sel", "Struktur dan Fungsi Jaringan Tumbuhan", "Struktur dan Fungsi Jaringan Hewan", "Sistem Gerak", "Sistem Peredaran Darah", "Sistem Pencernaan", "Sistem Pernapasan", "Sistem Ekskresi", "Sistem Koordinasi", "Sistem Reproduksi", "Sistem Imun", "Pertumbuhan dan Perkembangan", "Metabolisme", "Genetika Mendel", "Substansi Genetika", "Pola Hereditas", "Mutasi", "Evolusi", "Bioteknologi"],
-    "Bahasa Indonesia SMA IPA": ["Teks Laporan Hasil Observasi", "Teks Eksposisi", "Teks Anekdot", "Hikayat", "Teks Negosiasi", "Debat", "Teks Biografi", "Puisi", "Teks Prosedur Kompleks", "Teks Eksplanasi", "Ceramah", "Teks Editorial", "Novel", "Artikel", "Resensi", "Karya Ilmiah"],
-    "Bahasa Inggris SMA IPA": ["Narrative Text", "Descriptive Text", "Recount Text", "Procedure Text", "Report Text", "Exposition Text", "Discussion Text", "Review Text", "News Item", "Analytical Exposition", "Hortatory Exposition", "Advanced Grammar", "Idioms and Expressions", "Academic Writing"],
-    "PKn dan Sejarah SMA IPA": ["Hak dan Kewajiban Warga Negara", "Sistem Hukum dan Peradilan", "Dinamika Demokrasi Pancasila", "Sistem Pembagian Kekuasaan", "Hubungan Internasional", "Ancaman terhadap Negara", "Wawasan Nusantara", "Sejarah Indonesia Masa Praaksara", "Masa Hindu-Buddha", "Masa Islam", "Masa Kolonial", "Masa Pendudukan Jepang", "Masa Kemerdekaan", "Masa Orde Lama", "Masa Orde Baru", "Masa Reformasi"]
-  },
-  "Pelajaran SMA IPS": {
-    "Ekonomi SMA": ["Konsep Dasar Ilmu Ekonomi", "Masalah Ekonomi", "Sistem Ekonomi", "Perilaku Konsumen dan Produsen", "Permintaan Penawaran Keseimbangan", "Pelaku Ekonomi", "Permintaan dan Penawaran Uang", "Bank dan Lembaga Keuangan", "Pasar Modal", "Pembangunan Ekonomi", "Ketenagakerjaan", "APBN dan APBD", "Kebijakan Fiskal dan Moneter", "Perdagangan Internasional", "Koperasi dan UMKM", "Manajemen"],
-    "Sosiologi SMA": ["Konsep Dasar Sosiologi", "Interaksi Sosial", "Nilai Norma", "Sosialisasi dan Pembentukan Kepribadian", "Perilaku Menyimpang", "Struktur Sosial dan Diferensiasi", "Mobilitas Sosial", "Konflik dan Kekerasan", "Integrasi Sosial", "Kelompok Sosial", "Lembaga Sosial", "Perubahan Sosial", "Globalisasi dan Dampaknya", "Kearifan Lokal dan Pemberdayaan Komunitas"],
-    "Geografi SMA": ["Konsep Esensial Geografi", "Pendekatan Geografi", "Pengetahuan Peta", "Sistem Informasi Geografis", "Penginderaan Jauh", "Langit dan Tata Surya", "Litosfer", "Pedosfer", "Atmosfer", "Hidrosfer", "Potensi Sumber Daya Alam", "Pemanfaatan SDA", "Pembangunan Berkelanjutan", "Keanekaragaman Flora Fauna", "Dinamika Kependudukan", "Mobilitas Penduduk", "Struktur Desa dan Kota", "Interaksi Desa Kota", "Jaringan Transportasi", "Peta Wilayah Negara Maju dan Berkembang"],
-    "Sejarah SMA IPS": ["Penelitian Sejarah", "Perkembangan Kolonialisme", "Perlawanan terhadap Kolonial", "Pergerakan Nasional", "Pendudukan Jepang", "Proklamasi Kemerdekaan", "Revolusi Fisik", "Demokrasi Liberal", "Demokrasi Terpimpin", "Orde Baru", "Reformasi", "Peradaban Awal Dunia", "Peradaban Islam", "Eropa Abad Pertengahan", "Revolusi Besar Dunia", "Perang Dunia", "Perang Dingin", "Konflik Kontemporer"],
-    "Matematika SMA IPS": ["Eksponen dan Logaritma", "Persamaan Kuadrat", "Fungsi Kuadrat", "Sistem Persamaan Linear", "Program Linear", "Matriks", "Barisan dan Deret", "Statistika", "Peluang", "Limit Fungsi Aljabar", "Turunan Fungsi Aljabar", "Nilai Stasioner", "Fungsi Naik Turun", "Integral Tak Tentu"],
-    "Bahasa Indonesia dan Inggris SMA IPS": ["Teks Negosiasi", "Teks Debat", "Teks Biografi", "Teks Prosedur Kompleks", "Teks Eksplanasi", "Ceramah", "Artikel", "Karya Ilmiah", "Narrative Text", "Exposition Text", "Discussion Text", "Review Text", "Advanced Grammar"],
-    "PKn SMA IPS": ["Pancasila sebagai Ideologi Terbuka", "Sistem Hukum dan Peradilan", "Dinamika Demokrasi", "Sistem Pembagian Kekuasaan", "Hubungan Internasional", "Ancaman terhadap Negara", "Wawasan Nusantara"]
-  },
-  "Perguruan Tinggi": {
-    "Teknik Informatika": ["Algoritma dan Pemrograman", "Struktur Data", "Basis Data", "Jaringan Komputer", "Sistem Operasi", "Rekayasa Perangkat Lunak", "Kecerdasan Buatan", "Machine Learning", "Deep Learning", "Computer Vision", "Pemrosesan Bahasa Alami", "Kriptografi dan Keamanan", "Komputasi Awan", "Internet of Things", "Big Data", "Blockchain", "Pengembangan Web", "Pengembangan Mobile", "Interaksi Manusia Komputer", "Etika Profesi"],
-    "Ilmu Komputer": ["Matematika Diskrit", "Aljabar Linear", "Kalkulus", "Probabilitas dan Statistika", "Teori Komputasi", "Bahasa Pemrograman", "Arsitektur Komputer", "Sistem Terdistribusi", "Grafika Komputer", "Sistem Informasi Geografis", "Bioinformatika", "Data Mining", "Information Retrieval"],
-    "Kedokteran": ["Anatomi Manusia", "Fisiologi", "Biokimia", "Histologi", "Embriologi", "Mikrobiologi", "Parasitologi", "Patologi Anatomi", "Patologi Klinik", "Farmakologi", "Ilmu Penyakit Dalam", "Bedah", "Obstetri dan Ginekologi", "Pediatri", "Neurologi", "Psikiatri", "Ilmu Kesehatan Mata", "THT", "Kulit dan Kelamin", "Kedokteran Forensik", "Kedokteran Komunitas", "Kesehatan Masyarakat"],
-    "Hukum": ["Pengantar Ilmu Hukum", "Hukum Perdata", "Hukum Pidana", "Hukum Tata Negara", "Hukum Administrasi Negara", "Hukum Internasional", "Hukum Perdata Internasional", "Hukum Bisnis", "Hukum Acara Perdata", "Hukum Acara Pidana", "Hukum Agraria", "Hukum Perburuhan", "Hukum Pajak", "Hukum Lingkungan", "Hukum Adat", "Hukum Islam", "Filsafat Hukum", "Sosiologi Hukum", "Antropologi Hukum"],
-    "Ekonomi dan Bisnis": ["Mikroekonomi", "Makroekonomi", "Manajemen Pemasaran", "Manajemen Keuangan", "Manajemen SDM", "Manajemen Operasional", "Akuntansi Keuangan", "Akuntansi Manajemen", "Audit", "Perpajakan", "Ekonomi Moneter", "Ekonomi Publik", "Ekonomi Internasional", "Ekonomi Pembangunan", "Ekonometrika", "Kewirausahaan", "Perbankan dan Lembaga Keuangan", "Pasar Modal", "Manajemen Risiko", "Bisnis Internasional"],
-    "Psikologi": ["Psikologi Umum", "Psikologi Perkembangan", "Psikologi Kepribadian", "Psikologi Sosial", "Psikologi Kognitif", "Psikologi Klinis", "Psikologi Industri dan Organisasi", "Psikologi Pendidikan", "Psikologi Kesehatan", "Psikodiagnostik", "Konseling", "Psikoterapi", "Neuropsikologi", "Psikologi Forensik", "Psikologi Eksperimen"],
-    "Teknik Sipil": ["Mekanika Teknik", "Struktur Beton", "Struktur Baja", "Struktur Kayu", "Mekanika Tanah", "Teknik Pondasi", "Hidrolika", "Rekayasa Lalu Lintas", "Manajemen Konstruksi", "Perencanaan Wilayah dan Kota", "Teknik Lingkungan", "Rekayasa Struktur Gempa", "Bahan Bangunan", "Gambar Teknik", "Metode Elemen Hingga"],
-    "Teknik Mesin": ["Termodinamika", "Mekanika Fluida", "Perpindahan Panas", "Elemen Mesin", "Dinamika dan Getaran", "Sistem Kontrol", "Manufaktur", "Material Teknik", "Teknik Pendingin", "Motor Bakar", "Turbin", "Mekanika Kekuatan Material", "CAD CAM", "Robotika", "Mekatronika"],
-    "Teknik Elektro": ["Rangkaian Listrik", "Elektronika Analog", "Elektronika Digital", "Sistem Tenaga Listrik", "Mesin Listrik", "Teknik Tegangan Tinggi", "Sistem Kontrol", "Telekomunikasi", "Sistem Komunikasi", "Antena dan Propagasi", "Mikrokontroler", "Sistem Embedded", "Pengolahan Sinyal Digital", "Kendali Modern", "Elektronika Daya"],
-    "Sastra dan Budaya": ["Sastra Indonesia", "Sastra Inggris", "Sastra Jepang", "Sastra Arab", "Linguistik", "Filologi", "Kritik Sastra", "Teori Sastra", "Sejarah Kebudayaan", "Antropologi Budaya", "Filsafat", "Arkeologi", "Penerjemahan", "Jurnalistik", "Penulisan Kreatif"],
-    "Ilmu Komunikasi": ["Teori Komunikasi", "Jurnalistik", "Public Relations", "Periklanan", "Broadcasting", "Komunikasi Massa", "Komunikasi Pemasaran", "Komunikasi Organisasi", "Komunikasi Antarpribadi", "Komunikasi Politik", "Media Studies", "New Media", "Fotografi Jurnalistik", "Produksi Film", "Penulisan Naskah"],
-    "Pertanian": ["Agronomi", "Agroteknologi", "Hama dan Penyakit Tumbuhan", "Ilmu Tanah", "Pemuliaan Tanaman", "Budidaya Perairan", "Teknologi Hasil Pertanian", "Teknologi Pangan", "Sosial Ekonomi Pertanian", "Penyuluhan Pertanian", "Kehutanan", "Peternakan", "Kedokteran Hewan"],
-    "Pendidikan dan Keguruan": ["Filsafat Pendidikan", "Psikologi Pendidikan", "Sosiologi Pendidikan", "Kurikulum dan Pembelajaran", "Manajemen Pendidikan", "Evaluasi Pembelajaran", "Teknologi Pendidikan", "Pendidikan Luar Biasa", "Bimbingan dan Konseling", "Pendidikan Anak Usia Dini", "Pendidikan Dasar", "Pendidikan Menengah"],
-    "Ilmu Sosial dan Politik": ["Ilmu Politik", "Hubungan Internasional", "Administrasi Negara", "Administrasi Niaga", "Sosiologi", "Antropologi", "Kriminologi", "Ilmu Pemerintahan", "Kesejahteraan Sosial", "Studi Pembangunan"],
-    "Matematika dan MIPA": ["Aljabar", "Analisis", "Geometri", "Topologi", "Kombinatorika", "Statistika Matematika", "Matematika Terapan", "Fisika Teoretis", "Fisika Instrumentasi", "Kimia Organik", "Kimia Anorganik", "Kimia Fisik", "Kimia Analitik", "Biokimia", "Mikrobiologi", "Zoologi", "Botani", "Ekologi", "Genetika"],
-    "Farmasi": ["Kimia Farmasi", "Farmakologi", "Farmasetika", "Farmakognosi", "Kimia Medisinal", "Analisis Farmasi", "Farmasi Klinis", "Farmakokinetik", "Teknologi Farmasi", "Obat Tradisional", "Kosmetik", "Regulasi Obat"],
-    "Kesehatan Masyarakat": ["Epidemiologi", "Biostatistik", "Kesehatan Lingkungan", "Promosi Kesehatan", "Gizi Kesehatan Masyarakat", "Kesehatan dan Keselamatan Kerja", "Administrasi Kebijakan Kesehatan", "Manajemen Rumah Sakit"],
-    "Desain dan Seni": ["Desain Komunikasi Visual", "Desain Interior", "Desain Produk", "Seni Rupa Murni", "Kriya", "Fotografi", "Animasi", "Film dan Televisi", "Musik", "Tari", "Teater", "Arsitektur", "Arsitektur Lanskap", "Perencanaan Wilayah dan Kota"]
-  },
-  "Pendidikan Vokasi D3 D4": {
-    "Akuntansi Terapan": ["Akuntansi Keuangan Menengah", "Perpajakan Terapan", "Sistem Informasi Akuntansi", "Audit Vokasi", "Akuntansi Sektor Publik"],
-    "Perhotelan dan Pariwisata": ["Front Office", "Housekeeping", "Food and Beverage", "Pemandu Wisata", "Manajemen Destinasi", "Ticketing"],
-    "Teknik Mesin Otomotif": ["Engine Tune Up", "Sistem Pemindah Tenaga", "Sistem Kelistrikan Otomotif", "EFI dan Common Rail", "Modifikasi Kendaraan"],
-    "Kesehatan Vokasi": ["Asuhan Kebidanan", "Keperawatan Medikal Bedah", "Keperawatan Gawat Darurat", "Farmasi Klinis Dasar", "Analis Kesehatan"],
-    "Administrasi dan Bisnis": ["Kesekretariatan", "Manajemen Perkantoran", "Ekspor Impor", "Perpajakan Terapan", "Humas dan Protokol"],
-    "Teknologi Terapan": ["Teknisi Jaringan", "Multimedia dan Animasi", "Teknologi Pengelasan", "Teknik Pendingin dan Tata Udara", "Mekatronika Dasar"],
-    "Kuliner dan Tata Boga": ["Pastry and Bakery", "Continental Cuisine", "Asian Cuisine", "Indonesian Cuisine", "Food Photography", "Manajemen Restoran"]
-  },
-  "Program Magister S2": {
-    "Magister Manajemen MM": ["Manajemen Strategik", "Perilaku Organisasi Lanjut", "Manajemen Pemasaran Strategik", "Manajemen Keuangan Korporat", "Metodologi Penelitian Bisnis"],
-    "Magister Hukum MH": ["Filsafat Hukum", "Hukum Perjanjian Lanjut", "Hukum Pidana Ekonomi", "Hukum Acara Perdata Lanjut", "Penyelesaian Sengketa Alternatif"],
-    "Magister Teknik": ["Manajemen Proyek Lanjut", "Sistem Cerdas", "Arsitektur Enterprise", "Keamanan Informasi Lanjut", "Rekayasa Keberlanjutan"],
-    "Magister Kesehatan": ["Epidemiologi Lanjut", "Manajemen Rumah Sakit", "Kebijakan Kesehatan", "Kedokteran Keluarga", "Bioteknologi Medis"],
-    "Magister Psikologi": ["Psikodiagnostik Lanjut", "Intervensi Psikologi Klinis", "Psikologi Industri Lanjut", "Asesmen Bakat Minat", "Konseling Lanjut"],
-    "Magister Ilmu Sosial": ["Teori Sosial Kontemporer", "Metode Penelitian Kualitatif Lanjut", "Analisis Kebijakan Publik", "Sosiologi Perkotaan"]
-  },
-  "Program Doktor S3": {
-    "Filsafat dan Metodologi": ["Filsafat Ilmu Pengetahuan", "Epistemologi", "Ontologi", "Aksiologi", "Metodologi Penelitian Campuran", "Logika Ilmiah"],
-    "Penulisan dan Publikasi": ["Strategi Publikasi Jurnal Internasional", "Manajemen Sitasi", "Etika Publikasi Ilmiah", "Penulisan Disertasi", "Review Jurnal Bereputasi"],
-    "Doktor Ilmu Komputer": ["Teori Komputasi Lanjut", "Algoritma Kuantum", "Arsitektur Sistem Terdistribusi Lanjut", "Seminar Riset AI"],
-    "Doktor Ilmu Ekonomi": ["Ekonomi Makro Lanjut", "Ekonometrika Spasial", "Teori Permainan Lanjut", "Seminar Riset Keuangan"],
-    "Doktor Ilmu Hukum": ["Teori Hukum Kontemporer", "Hukum Transnasional", "Perbandingan Sistem Hukum", "Seminar Riset Hukum"]
-  },
-  "Kurikulum S1 Per Semester": {
-    "Semester 1 Dasar": ["Pancasila", "Agama", "Bahasa Inggris", "Kalkulus 1", "Pengantar Ilmu Komputer", "Fisika Dasar", "Olahraga"],
-    "Semester 2 Keilmuan": ["Kalkulus 2", "Algoritma dan Pemrograman", "Aljabar Linear", "Fisika Lanjut", "Bahasa Indonesia", "Pengantar Ekonomi"],
-    "Semester 3 Inti Awal": ["Struktur Data", "Basis Data", "Matematika Diskrit", "Statistika Probabilitas", "Organisasi Komputer", "Pancasila Lanjut"],
-    "Semester 4 Inti Lanjut": ["Rekayasa Perangkat Lunak", "Jaringan Komputer", "Sistem Operasi", "Interaksi Manusia Komputer", "Kewirausahaan", "Metode Numerik"],
-    "Semester 5 Peminatan": ["Kecerdasan Buatan", "Pemrograman Web Lanjut", "Keamanan Informasi", "Pemrograman Mobile", "Manajemen Proyek IT", "Etika Profesi"],
-    "Semester 6 Aplikasi": ["Proyek Perangkat Lunak", "Machine Learning", "Komputasi Awan", "Magang Industri", "Kerja Praktik", "Kapita Selekta"],
-    "Semester 7 Persiapan": ["Metodologi Penelitian", "Seminar Proposal", "Pilihan Bebas", "Kuliah Pengabdian Masyarakat"],
-    "Semester 8 Akhir": ["Skripsi", "Pendadaran", "Publikasi Ilmiah", "Wisuda"]
-  },
-  "Topik Skripsi dan Tesis": {
-    "Skripsi Informatika": ["Penerapan Deep Learning untuk Deteksi Penyakit", "Sistem Rekomendasi E-Commerce dengan Collaborative Filtering", "Aplikasi IoT untuk Smart Home", "Analisis Sentimen Media Sosial dengan NLP", "Keamanan Blockchain untuk Transaksi"],
-    "Skripsi Ekonomi Bisnis": ["Pengaruh Influencer Marketing terhadap Keputusan Pembelian", "Analisis Faktor yang Mempengaruhi Kinerja Keuangan UMKM", "Strategi Retensi Karyawan di Era Digital", "Dampak ESG terhadap Nilai Perusahaan"],
-    "Skripsi Hukum": ["Perlindungan Data Pribadi dalam Transaksi Fintech", "Tinjauan Yuridis terhadap Kekerasan Siber", "Penyelesaian Sengketa Tanah Adat", "Aspek Hukum Kontrak Elektronik"],
-    "Skripsi Kesehatan": ["Hubungan Pola Tidur dengan Prestasi Belajar Mahasiswa", "Efektivitas Telemedicine di Daerah Terpencil", "Analisis Faktor Risiko Stunting pada Balita"],
-    "Tesis S2": ["Model Prediktif Kepailitan Perusahaan dengan Ensemble Learning", "Transformasi Digital pada Birokrasi Pemerintahan", "Analisis Wacana Kritis pada Pemberitaan Media"]
-  },
-  "Sertifikasi Profesi dan IT": {
-    "Sertifikasi Cloud dan IT": ["AWS Certified Solutions Architect", "Google Cloud Professional", "Microsoft Azure Fundamentals", "Cisco CCNA", "CompTIA Security+", "Certified Ethical Hacker CEH"],
-    "Sertifikasi Bisnis dan Manajemen": ["Certified Public Accountant CPA", "Chartered Financial Analyst CFA", "Project Management Professional PMP", "Certified ScrumMaster CSM", "Six Sigma Green Belt"],
-    "Sertifikasi Bahasa": ["TOEFL iBT", "IELTS Academic", "JLPT N1 N5", "HSK Tingkat 1-6", "DELE Spanyol", "Goethe Zertifikat"],
-    "Sertifikasi Medis": ["Surat Tanda Registrasi STR", "Surat Izin Praktik SIP", "Advanced Cardiac Life Support ACLS", "Sertifikasi Dokter Spesialis"],
-    "Sertifikasi K3 dan Lingkungan": ["Ahli K3 Umum", "ISO 9001 Quality Management", "ISO 14001 Environmental", "ISO 45001 Occupational Health"]
-  }
+}
