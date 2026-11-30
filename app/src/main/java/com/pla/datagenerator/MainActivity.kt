@@ -2,13 +2,11 @@ package com.pla.datagenerator
 
 import android.content.ClipData
 import android.content.ClipboardManager
-import android.content.ContentValues
 import android.content.Context
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
-import android.provider.MediaStore
 import android.view.Gravity
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
@@ -41,9 +39,12 @@ class MainActivity : AppCompatActivity() {
         .connectTimeout(180, TimeUnit.SECONDS)
         .readTimeout(180, TimeUnit.SECONDS)
         .build()
-    private var katalog: JSONObject = JSONObject()
+    
+    // Semua katalog digabung jadi satu JSONObject besar
+    private var katalogGabungan: JSONObject = JSONObject()
     private var currentSubKategoriList: List<String> = emptyList()
     private var currentDetailList: List<String> = emptyList()
+    
     private val PREFS_NAME = "AppPrefs"
     private val KEY_API = "api_key_tersimpan"
     private val MASTER_FILE = "dataset_ai.json"
@@ -95,9 +96,9 @@ class MainActivity : AppCompatActivity() {
         binding?.spinnerBahasa?.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, daftarBahasa)
         
         try {
-            muatKatalog()
+            muatSemuaKatalog()
         } catch (e: Exception) {
-            tampilkanErrorDiLayar("Gagal memuat katalog JSON:\n\n${e.message}\n\nPastikan file katalog_topik.json ada di folder app/src/main/assets/")
+            tampilkanErrorDiLayar("Gagal memuat katalog JSON:\n\n${e.message}\n\nPastikan semua file katalog ada di folder app/src/main/assets/")
             return
         }
         
@@ -162,6 +163,76 @@ class MainActivity : AppCompatActivity() {
         val variasi = listOf("", "Dasar", "Menengah", "Lanjutan", "Contoh Soal", "Istilah Penting", "Tokoh dan Sejarah")
         for (item in inti) for (v in variasi) hasil.add(if (v.isEmpty()) item else "$item - $v")
         return hasil
+    }
+
+    // FUNGSI BARU: Muat semua file katalog JSON dari assets
+    private fun muatSemuaKatalog() {
+        val daftarFileKatalog = listOf(
+            "katalog_topik.json",
+            "katalog_teknologi.json",
+            "katalog_bisnis.json",
+            "katalog_seni.json",
+            "katalog_kesehatan.json"
+        )
+        
+        for (namaFile in daftarFileKatalog) {
+            try {
+                val jsonString = assets.open(namaFile).bufferedReader().use { it.readText() }
+                val katalogBaru = JSONObject(jsonString)
+                
+                // Gabungkan semua key dari katalog baru ke katalogGabungan
+                val keys = katalogBaru.keys()
+                while (keys.hasNext()) {
+                    val key = keys.next()
+                    katalogGabungan.put(key, katalogBaru.getJSONObject(key))
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
+        
+        // Buat daftar kategori utama
+        val kategoriList = mutableListOf<String>()
+        katalogGabungan.keys().forEach { kategoriList.add(it) }
+        
+        // Tambahkan juga daftar inti yang diperluas
+        kategoriList.addAll(perluasDaftar(daftarInti))
+        
+        if (kategoriList.isEmpty()) {
+            Toast.makeText(this, "Katalog JSON kosong.", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        binding?.spinnerKategori?.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, kategoriList)
+        binding?.spinnerKategori?.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: android.view.View?, position: Int, id: Long) {
+                try {
+                    val katTerpilih = kategoriList[position]
+                    currentSubKategoriList = if (katalogGabungan.has(katTerpilih)) {
+                        katalogGabungan.getJSONObject(katTerpilih).keys().asSequence().toList()
+                    } else listOf("Umum", "Konsep", "Contoh", "Latihan")
+                    
+                    binding?.spinnerSub?.adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item, currentSubKategoriList)
+                } catch (e: Exception) { e.printStackTrace() }
+            }
+            override fun onNothingSelected(parent: AdapterView<*>?) {}
+        }
+
+        binding?.spinnerSub?.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: android.view.View?, position: Int, id: Long) {
+                try {
+                    val katTerpilih = binding?.spinnerKategori?.selectedItem.toString()
+                    currentDetailList = if (katalogGabungan.has(katTerpilih) && position in currentSubKategoriList.indices) {
+                        val subTerpilih = currentSubKategoriList[position]
+                        val detailArr = katalogGabungan.getJSONObject(katTerpilih).getJSONArray(subTerpilih)
+                        (0 until detailArr.length()).map { detailArr.getString(it) }
+                    } else listOf("Penjelasan", "Tanya Jawab", "Ringkasan", "Studi Kasus")
+                    
+                    binding?.spinnerDetail?.adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item, currentDetailList)
+                } catch (e: Exception) { e.printStackTrace() }
+            }
+            override fun onNothingSelected(parent: AdapterView<*>?) {}
+        }
     }
 
     private fun prosesGenerate() {
@@ -229,7 +300,6 @@ class MainActivity : AppCompatActivity() {
                         }
                         totalBerhasil++
                         
-                        // Tampilkan lokasi file setelah berhasil simpan
                         withContext(Dispatchers.Main) {
                             Toast.makeText(
                                 this@MainActivity, 
@@ -316,7 +386,6 @@ class MainActivity : AppCompatActivity() {
             
             for (i in 0 until arrBaru.length()) gabungan.put(arrBaru.get(i))
             
-            // Simpan ke folder Download agar mudah ditemukan
             val folderDownload = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
             val folderPLA = File(folderDownload, "PLA_Data")
             if (!folderPLA.exists()) folderPLA.mkdirs()
@@ -326,7 +395,6 @@ class MainActivity : AppCompatActivity() {
             
         } catch (e: Exception) { 
             e.printStackTrace()
-            // Fallback ke internal storage jika gagal
             val fileInternal = File(getExternalFilesDir(null), MASTER_FILE)
             fileInternal.writeText(jsonBaru)
         }
@@ -372,51 +440,6 @@ class MainActivity : AppCompatActivity() {
             e.printStackTrace()
             val fileInternal = File(getExternalFilesDir(null), namaFile)
             fileInternal.writeText(isi)
-        }
-    }
-
-    private fun muatKatalog() {
-        val jsonString = assets.open("katalog_topik.json").bufferedReader().use { it.readText() }
-        katalog = JSONObject(jsonString)
-        
-        val kategoriList = mutableListOf<String>()
-        katalog.keys().forEach { kategoriList.add(it) }
-        kategoriList.addAll(perluasDaftar(daftarInti))
-        
-        if (kategoriList.isEmpty()) {
-            Toast.makeText(this, "Katalog JSON kosong.", Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        binding?.spinnerKategori?.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, kategoriList)
-        binding?.spinnerKategori?.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>?, view: android.view.View?, position: Int, id: Long) {
-                try {
-                    val katTerpilih = kategoriList[position]
-                    currentSubKategoriList = if (katalog.has(katTerpilih)) {
-                        katalog.getJSONObject(katTerpilih).keys().asSequence().toList()
-                    } else listOf("Umum", "Konsep", "Contoh", "Latihan")
-                    
-                    binding?.spinnerSub?.adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item, currentSubKategoriList)
-                } catch (e: Exception) { e.printStackTrace() }
-            }
-            override fun onNothingSelected(parent: AdapterView<*>?) {}
-        }
-
-        binding?.spinnerSub?.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>?, view: android.view.View?, position: Int, id: Long) {
-                try {
-                    val katTerpilih = binding?.spinnerKategori?.selectedItem.toString()
-                    currentDetailList = if (katalog.has(katTerpilih) && position in currentSubKategoriList.indices) {
-                        val subTerpilih = currentSubKategoriList[position]
-                        val detailArr = katalog.getJSONObject(katTerpilih).getJSONArray(subTerpilih)
-                        (0 until detailArr.length()).map { detailArr.getString(it) }
-                    } else listOf("Penjelasan", "Tanya Jawab", "Ringkasan", "Studi Kasus")
-                    
-                    binding?.spinnerDetail?.adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item, currentDetailList)
-                } catch (e: Exception) { e.printStackTrace() }
-            }
-            override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
     }
 
