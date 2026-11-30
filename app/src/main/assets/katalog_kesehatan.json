@@ -1,0 +1,14 @@
+{
+  "Kesehatan": {
+    "Gizi": ["Karbohidrat", "Protein", "Lemak", "Vitamin", "Mineral", "Serat", "Air", "Diet Seimbang", "Kalori"],
+    "Penyakit": ["Diabetes", "Hipertensi", "Jantung", "Stroke", "Kanker", "TBC", "Malaria", "Demam Berdarah"],
+    "Kesehatan Mental": ["Stres", "Depresi", "Anxiety", "Burnout", "Mindfulness", "Meditasi", "Terapi"],
+    "Pertolongan Pertama": ["P3K", "CPR", "Luka Bakar", "Patah Tulang", "Keracunan", "Gigitan Hewan"]
+  },
+  "Olahraga": {
+    "Atletik": ["Lari Sprint", "Lari Jarak Jauh", "Lompat Jauh", "Lompat Tinggi", "Tolak Peluru", "Lempar Cakram"],
+    "Renang": ["Gaya Bebas", "Gaya Dada", "Gaya Punggung", "Gaya Kupu-kupu", "Start Renang", "Pembalikan"],
+    "Bela Diri": ["Pencak Silat", "Karate", "Taekwondo", "Judo", "Tinju", "Muay Thai", "Kung Fu"],
+    "Kebugaran": ["Cardio", "Strength Training", "Flexibility", "Endurance", "HIIT", "Yoga", "Pilates"]
+  }
+}
