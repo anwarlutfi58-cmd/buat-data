@@ -1,0 +1,24 @@
+{
+  "Seni Rupa": {
+    "Gambar": ["Sketsa", "Arsir", "Perspektif", "Anatomi", "Still Life", "Portrait", "Landscape"],
+    "Lukis": ["Cat Air", "Cat Minyak", "Akrilik", "Pastel", "Teknik Basah", "Teknik Kering"],
+    "Patung": ["Tanah Liat", "Kayu", "Logam", "Marmer", "Teknik Pahat", "Teknik Butsir"],
+    "Desain Grafis": ["Typography", "Layout", "Color Theory", "Logo Design", "Poster", "Infografis", "UI UX Design"]
+  },
+  "Musik": {
+    "Teori Musik": ["Notasi", "Tangga Nada", "Interval", "Akor", "Harmoni", "Melodi", "Ritme"],
+    "Alat Musik": ["Gitar", "Piano", "Drum", "Biola", "Seruling", "Angklung", "Gamelan"],
+    "Genre Musik": ["Pop", "Rock", "Jazz", "Blues", "Klasik", "Dangdut", "Kpop", "Hip Hop"],
+    "Produksi Musik": ["Recording", "Mixing", "Mastering", "DAW", "MIDI", "Sampling"]
+  },
+  "Tari": {
+    "Tari Tradisional": ["Tari Saman", "Tari Pendet", "Tari Jaipong", "Tari Serimpi", "Tari Legong", "Tari Kecak"],
+    "Tari Modern": ["Ballet", "Contemporary", "Hip Hop Dance", "Breakdance", "Jazz Dance"],
+    "Koreografi": ["Gerakan Dasar", "Formasi", "Timing", "Ekspresi", "Properti Tari"]
+  },
+  "Teater": {
+    "Akting": ["Improvisasi", "Monolog", "Dialog", "Ekspresi Wajah", "Body Language", "Vokal"],
+    "Sutradara": ["Blocking", "Lighting", "Sound Effect", "Stage Management", "Casting"],
+    "Naskah": ["Struktur Drama", "Konflik", "Karakter", "Setting", "Plot Twist"]
+  }
+}
