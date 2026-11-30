@@ -1,0 +1,18 @@
+{
+  "Ekonomi": {
+    "Mikroekonomi": ["Permintaan Penawaran", "Elastisitas", "Teori Produksi", "Biaya Produksi", "Pasar Persaingan Sempurna", "Monopoli", "Oligopoli"],
+    "Makroekonomi": ["PDB", "Inflasi", "Pengangguran", "Kebijakan Fiskal", "Kebijakan Moneter", "Neraca Pembayaran", "Nilai Tukar"],
+    "Perdagangan Internasional": ["Ekspor Impor", "Neraca Perdagangan", "Kurs Valuta Asing", "Organisasi Perdagangan Dunia", "Perjanjian Dagang"]
+  },
+  "Bisnis": {
+    "Manajemen": ["Planning", "Organizing", "Actuating", "Controlling", "Leadership", "Motivation", "Decision Making"],
+    "Pemasaran": ["Marketing Mix 4P", "Segmentasi Pasar", "Targeting", "Positioning", "Branding", "Digital Marketing", "SEO SEM"],
+    "Kewirausahaan": ["Business Plan", "Startup", "Venture Capital", "Pitch Deck", "MVP", "Product Market Fit", "Scaling Business"],
+    "UMKM": ["Permodalan", "Pemasaran Digital", "Manajemen Keuangan", "Legalitas Usaha", "E-commerce", "Marketplace"]
+  },
+  "Akuntansi": {
+    "Dasar Akuntansi": ["Jurnal Umum", "Buku Besar", "Neraca Saldo", "Laporan Keuangan", "Neraca", "Laba Rugi", "Arus Kas"],
+    "Akuntansi Biaya": ["Harga Pokok Produksi", "Overhead", "Break Even Point", "Cost Volume Profit"],
+    "Perpajakan": ["PPh 21", "PPh 23", "PPN", "NPWP", "e-Filing", "Tax Planning"]
+  }
+}
